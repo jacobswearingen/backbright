@@ -1,24 +1,25 @@
-CC = gcc
-CFLAGS = -std=c99 -Wall -Wextra -O2
+CSC ?= csc
+CSCFLAGS ?=
 
 PREFIX ?= /usr/local
 LOCALD ?= /etc/local.d
 
 TARGET = backbright
-SRC = backbright.c
+SRC = backbright.scm
 PERMS = backbright-perms.start
+
+.PHONY: all install uninstall clean
 
 all: $(TARGET)
 
 $(TARGET): $(SRC)
-	$(CC) $(CFLAGS) -o $(TARGET) $(SRC)
+	$(CSC) $(CSCFLAGS) -o $@ $<
 
 install: $(TARGET)
 	mkdir -p $(DESTDIR)$(PREFIX)/bin
-	cp $(TARGET) $(DESTDIR)$(PREFIX)/bin/$(TARGET)
+	install -m 755 $(TARGET) $(DESTDIR)$(PREFIX)/bin/$(TARGET)
 	mkdir -p $(DESTDIR)$(LOCALD)
-	cp $(PERMS) $(DESTDIR)$(LOCALD)/$(PERMS)
-	chmod 755 $(DESTDIR)$(LOCALD)/$(PERMS)
+	install -m 755 $(PERMS) $(DESTDIR)$(LOCALD)/$(PERMS)
 
 uninstall:
 	rm -f $(DESTDIR)$(PREFIX)/bin/$(TARGET)
@@ -26,3 +27,4 @@ uninstall:
 
 clean:
 	rm -f $(TARGET)
+
