@@ -1,4 +1,5 @@
 (import scheme)
+(import (chicken base))
 (import (chicken format))
 (import (chicken process-context))
 (import matchable)
